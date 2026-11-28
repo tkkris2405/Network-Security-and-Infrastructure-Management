@@ -1,0 +1,53 @@
+IP Addressing Plan (VLSM)
+VLAN 10 - Sales Department
+
+Network: 192.168.10.0/26
+
+Device	IP Address	Subnet Mask	Gateway
+Router1 Fa0/0.10	192.168.10.1	255.255.255.192	-
+PC0 (DHCP)	192.168.10.2 - 62	255.255.255.192	192.168.10.1
+VLAN 20 - HR Department
+
+Network: 192.168.10.64/27
+
+Device	IP Address	Subnet Mask	Gateway
+Router1 Fa0/0.20	192.168.10.65	255.255.255.224	-
+PC1 (DHCP)	192.168.10.66 - 94	255.255.255.224	192.168.10.65
+VLAN 99 - Management VLAN
+
+Network: 192.168.10.96/28
+
+Device	IP Address	Subnet Mask	Gateway
+Router1 Fa0/0.99	192.168.10.97	255.255.255.240	-
+Switch0	192.168.10.98	255.255.255.240	192.168.10.97
+Switch1	192.168.10.99	255.255.255.240	192.168.10.97
+Router-to-Router Link
+
+Network: 10.10.10.0/30
+
+Device	Interface	IP Address
+Router1	Serial0/0/0	10.10.10.1
+Router2	Serial0/0/0	10.10.10.2
+
+Subnet Mask:
+
+Plain Text
+255.255.255.252
+Server Network
+
+Network: 172.16.1.0/24
+
+Device	IP Address	Subnet Mask	Gateway
+Router2 Fa0/0	172.16.1.1	255.255.255.0	-
+Server	172.16.1.10	255.255.255.0	172.16.1.1
+DHCP Assignment
+VLAN 10
+Shell
+ip dhcp pool VLAN10
+network 192.168.10.0 255.255.255.192
+default-router 192.168.10.1
+VLAN 20
+Shell
+ip dhcp pool VLAN20
+network 192.168.10.64 255.255.255.224
+default-router 192.168.10.65
